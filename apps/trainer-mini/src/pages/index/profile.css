@@ -1,0 +1,104 @@
+.identity,
+.wechat-photo,
+.account-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.identity {
+  padding: 20px 16px;
+}
+.photo-picker,
+.wechat-photo {
+  padding: 0;
+  margin: 0;
+  line-height: 1.4;
+  border: 0;
+  background: transparent;
+}
+.photo-picker::after,
+.wechat-photo::after {
+  border: none;
+}
+.photo-picker {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.photo-picker .avatar {
+  width: 100%;
+  height: 100%;
+}
+.photo-edit {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 2px 0 4px;
+  background: #102344a6;
+  color: white;
+  font-size: 11px;
+}
+.nickname-input {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 34px;
+  height: 34px;
+}
+.avatar-set {
+  padding: 14px;
+}
+.wechat-photo {
+  color: #1f56d0;
+  background: #e9f0ff;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 42px;
+  padding: 6px 12px;
+  justify-content: center;
+  border-radius: 11px;
+}
+.wechat-photo .avatar {
+  width: 32px;
+  height: 32px;
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+.avatar-pick {
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-pick .avatar {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+.picked-photo {
+  border-color: #1f56d0;
+}
+.profile-note {
+  padding: 9px 5px;
+}
+.account-buttons {
+  flex: none;
+  padding: 10px 16px;
+  background: #f4f7fd;
+}
+.account-buttons .choice {
+  font-size: 15px;
+  padding: 12px 4px;
+}
+.account-buttons .signout {
+  color: #b03438;
+  background: #fff;
+}

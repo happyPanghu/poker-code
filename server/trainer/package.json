@@ -1,0 +1,17 @@
+{
+  "name": "poker-trainer-auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/index.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "mysql2": "3.24.6",
+    "ws": "8.23.2"
+  }
+}

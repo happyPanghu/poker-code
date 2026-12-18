@@ -1,0 +1,22 @@
+# 在 http 块另加以下配置
+# limit_req_zone $binary_remote_addr zone=trainer_login:1m rate=2r/s;
+# 以下放入独立 AI 对战站点的 HTTPS server 内，不记录授权头和位置数据
+location ^~ /trainer/v1/auth/ {
+    limit_req zone=trainer_login burst=6 nodelay;
+    limit_req_status 429;
+    client_max_body_size 1k;
+    proxy_pass http://127.0.0.1:4732;
+    proxy_read_timeout 10s;
+}
+location = /trainer/v1/live {
+    proxy_pass http://127.0.0.1:4732;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 70s;
+}
+location ^~ /trainer/v1/ {
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:4732;
+    proxy_read_timeout 10s;
+}

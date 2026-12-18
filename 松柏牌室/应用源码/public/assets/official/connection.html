@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好友桌连接检测</title>
+<style>
+  body{max-width:32rem;margin:3rem auto;padding:0 1.25rem;font:17px/1.65 system-ui,sans-serif;color:#19332b}
+  h1{font-size:1.5rem} li{margin:.6rem 0} button,a{font:inherit;color:#175f48} button{padding:.3rem .9rem;margin-right:1rem}
+</style>
+<h1>好友桌连接检测</h1>
+<p>请在登录失败的浏览器和网络中打开。检测无需账号密码。</p>
+<ol id="steps" aria-live="polite"></ol>
+<button onclick="location.reload()">重新检测</button><a href="/play?entry=ip">返回大厅</a>
+<script>
+const log = text => {
+  const li = document.createElement("li");
+  li.textContent = text;
+  document.getElementById("steps").appendChild(li);
+};
+const encode = bytes => btoa(String.fromCharCode(...bytes));
+const decode = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+function probe() {
+  return new Promise((resolve, reject) => {
+    const socket = new WebSocket("wss://" + location.host + "/table");
+    let opened = false, keys, id;
+    const pin = decode("KK40oLESPptZyC/go97WkjtvOrWngnWk88uyEnR0w1U=");
+    let timer;
+    function finish(error) {
+      clearTimeout(timer);
+      socket.onclose = socket.onerror = null;
+      socket.close();
+      if (error) reject(new Error(error)); else resolve();
+    }
+    timer = setTimeout(() => finish("房间连接握手超时"), 8000);
+    socket.onopen = () => {
+      opened = true;
+      log("房间长连接已建立");
+      clearTimeout(timer);
+      timer = setTimeout(() => finish("房间服务已连接，加密请求等待超时"), 10000);
+      try {
+        keys = nacl.box.keyPair();
+        const nonce = nacl.randomBytes(24);
+        id = Array.from(nonce.slice(0,12), n => n.toString(16).padStart(2,"0")).join("");
+        const request = {side:"client", op:"sync", args:{}, token:"", at:Date.now(), id};
+        const body = nacl.box(new TextEncoder().encode(JSON.stringify(request)),nonce,pin,keys.secretKey);
+        socket.send(JSON.stringify([keys.publicKey,nonce,body].map(encode)));
+      } catch { finish("浏览器未能创建加密请求"); }
+    };
+    socket.onmessage = event => {
+      try {
+        const [nonce, cipher] = JSON.parse(event.data);
+        const reply = nacl.box.open(decode(cipher),decode(nonce),pin,keys.secretKey);
+        if (!reply) throw Error();
+        const msg = JSON.parse(new TextDecoder().decode(reply));
+        if (msg.side !== "server" || msg.id !== id || msg.error !== "LOGIN") throw Error();
+        log("加密请求通过，房间服务已响应");
+        finish();
+      } catch { finish("房间服务返回了无法验证的响应"); }
+    };
+    socket.onerror = () => finish(opened ? "连接在请求期间中断" : "房间长连接握手失败");
+    socket.onclose = e => finish("房间连接已关闭，代码 " + e.code);
+  });
+}
+async function check() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const start = Date.now();
+    const response = await fetch("/play", {method:"HEAD",cache:"no-store",signal:controller.signal});
+    if (!response.ok) throw Error();
+    log("HTTPS 正常，用时 " + (Date.now()-start) + " 毫秒");
+    const clock = Date.parse(response.headers.get("Date"));
+    if (Number.isFinite(clock) && Math.abs(Date.now()-clock)>90000)
+      log("手机与服务器相差超过 90 秒，登录请求可能被拒绝，请检查自动设置时间");
+  } catch { log("HTTPS 请求失败或超时"); return; }
+  finally { clearTimeout(timeout); }
+  if (!window.nacl) { log("检测脚本未加载，请重新检测"); return; }
+  try { await probe(); } catch (e) { log(e.message); }
+}
+</script>
+<script src="nacl-fast-1.0.3.min.js"></script>
+<script>check().catch(() => log("当前浏览器未能执行检测"));</script>
+</html>

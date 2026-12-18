@@ -1,0 +1,24 @@
+name: poker-friends
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_DATABASE: poker_friends
+      MYSQL_USER: poker_app
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/root_password
+      MYSQL_PASSWORD_FILE: /run/secrets/app_password
+    secrets:
+      - root_password
+      - app_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+secrets:
+  root_password:
+    file: ./.local/mysql-h5/root-password
+  app_password:
+    file: ./.local/mysql-h5/app-password
+volumes:
+  mysql_data:

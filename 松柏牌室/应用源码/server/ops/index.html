@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>运营工作台 · 好友桌</title>
+  <link rel="icon" type="image/png" href="/ops/icon.png?v=3">
+  <link rel="apple-touch-icon" href="/ops/icon.png?v=3">
+  <link rel="stylesheet" href="/ops/style.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="好友桌运营总览"><img class="brand-icon" src="/ops/icon.png?v=3" alt="" width="34" height="34"><span>好友桌</span></a>
+    <nav id="nav" aria-label="工作台导航">
+      <a data-view="overview" href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>运营总览</span></a>
+      <a data-view="rooms" href="#rooms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M8 21h8 M12 17v4"/></svg><span>房间监控</span></a>
+      <a data-view="players" href="#players"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a5 5 0 0 0-10 0v2 M15 4a4 4 0 0 1 0 8 M19 15a5 5 0 0 1 3 5 M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span>在线玩家</span></a>
+      <a data-view="history" href="#history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6 M3 4v6h6 M12 7v5l3 2"/></svg><span>玩家操作记录</span></a>
+      <a data-view="rank" href="#rank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18 M5 17v-5h3v5z M11 17V4h3v13z M17 17V8h3v9z"/></svg><span>每日积分榜</span></a>
+      <a data-view="alerts" href="#alerts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 20h20z M12 9v4 M12 16v1"/></svg><span>异常与测试</span></a>
+      <a data-view="credits" href="#credits"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h17v13H3z M3 6l13-3v3 M15 10h6v5h-6z"/></svg><span>余额调整</span></a>
+      <a data-view="notices" href="#notices"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9 M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>公告下发</span></a>
+      <a data-view="feedback" href="#feedback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>用户反馈</span></a>
+    </nav>
+    </aside>
+    <div class="content">
+    <header><strong>运营工作台</strong><span>北京时间 <time id="clock"></time></span></header>
+    <main>
+      <div class="heading"><h1 id="page-title">运营总览</h1><p id="sync" role="status">正在连接牌桌服务…</p></div>
+      <div id="overview">
+        <section id="cards" aria-label="当前运营指标"></section>
+        <div class="daily" id="daily"></div>
+        <section class="panel">
+          <div class="bar"><h2>近 24 小时趋势</h2><span>● 真人　<span class="amber">● 机器人</span>　<span class="blue">● 房间</span></span></div>
+          <canvas id="trend" aria-label="近24小时真人、机器人、房间数趋势"></canvas>
+          <div class="axis"><span>24 小时前</span><span>12 小时前</span><span>现在</span></div>
+        </section>
+      </div>
+      <section id="report" class="panel" hidden>
+        <div class="bar"><h2 id="title"></h2><div id="controls"></div></div><div id="list"></div>
+      </section>
+      <section id="history" class="panel credit-panel" hidden>
+        <h2>查找玩家</h2>
+        <form id="history-search" class="row-form">
+          <label for="history-query">昵称、玩家编号或匿名编号</label>
+          <div><input id="history-query" type="search" maxlength="32" required autocomplete="off"><button>搜索</button></div>
+        </form>
+        <p id="history-status" role="status"></p><div id="history-matches"></div>
+        <section id="history-detail" hidden>
+          <h3 id="history-name"></h3>
+          <label for="history-category">操作类别</label>
+          <select id="history-category"><option value="">全部操作</option><option value="account">账号与房间</option><option value="hand">牌桌动作</option><option value="wallet">钱包流水</option></select>
+          <div id="history-events"></div><p id="history-page-status" role="status"></p>
+          <button type="button" id="history-more" hidden>查看更多</button>
+        </section>
+      </section>
+      <section id="credits" class="panel credit-panel" hidden>
+        <h2>查找玩家账号</h2>
+        <form id="lookup" class="row-form">
+          <label for="nickname">用户昵称</label>
+          <div><input id="nickname" name="q" maxlength="20" autocomplete="off" required><button type="submit">搜索</button></div>
+        </form>
+        <p id="lookup-status" role="status"></p><div id="matches"></div>
+        <form id="credit-form" hidden>
+          <h3>调整钱包余额</h3><p id="account-summary"></p>
+          <label for="adjust-mode">调整方式</label>
+          <select id="adjust-mode"><option value="credit">充值</option><option value="debit">扣减</option><option value="set">设为指定余额</option></select>
+          <label id="amount-label" for="amount">充值数量</label>
+          <div class="amount-row"><input id="amount" type="text" inputmode="numeric" pattern="[0-9]+" required><button type="submit" id="credit-submit">确认充值</button></div>
+        </form>
+        <p id="credit-status" role="status"></p>
+      </section>
+      <section id="notices" class="panel credit-panel" hidden>
+        <h2>配置与下发游戏公告</h2>
+        <form id="notice-form" class="ops-form">
+          <div class="ops-grid">
+            <label>公告标题<input id="notice-title" type="text" maxlength="60" required placeholder="例如：服务器升级维护通知"></label>
+            <label>提醒形式
+              <select id="notice-level">
+                <option value="strong">强提醒（进页弹窗）</option>
+                <option value="medium">中等提醒（顶部滚动条，可 × 关闭）</option>
+                <option value="weak">弱提醒（“我的”消息列表）</option>
+              </select>
+            </label>
+            <label>提醒频次
+              <select id="notice-frequency">
+                <option value="once">每条仅提醒一次</option>
+                <option value="daily" selected>每日首次提醒</option>
+                <option value="session">每次刷新/重启提醒</option>
+                <option value="always">始终提醒</option>
+              </select>
+            </label>
+            <label>下发对象
+              <select id="notice-target">
+                <option value="all">全部用户</option>
+                <option value="user">指定用户（如赠送金币通知）</option>
+              </select>
+            </label>
+            <label>开始时间（北京时间，留空立即生效）<input id="notice-start" type="datetime-local"></label>
+            <label>结束时间（北京时间，留空长期有效）<input id="notice-end" type="datetime-local"></label>
+          </div>
+          <div id="notice-user-box" class="ops-subbox" hidden>
+            <div class="ops-inline">
+              <input id="notice-user-query" type="search" maxlength="20" placeholder="输入目标玩家昵称搜索">
+              <button type="button" id="notice-user-search">查找玩家</button>
+            </div>
+            <p id="notice-user-picked" class="ops-meta">尚未选择定向玩家</p>
+            <div id="notice-user-matches" class="ops-matches"></div>
+          </div>
+          <label>公告内容<textarea id="notice-content" rows="3" maxlength="600" required placeholder="输入通知正文（最多 600 字）"></textarea></label>
+          <div class="ops-checks">
+            <label class="chk"><input id="notice-closable" type="checkbox" checked> 允许关闭</label>
+            <label class="chk"><input id="notice-enabled" type="checkbox" checked> 立即启用</label>
+          </div>
+          <div class="ops-inline">
+            <button type="submit" id="notice-submit">发布公告</button>
+            <button type="button" id="notice-cancel" hidden>取消编辑</button>
+          </div>
+        </form>
+        <p id="notice-status" role="status"></p>
+        <div id="notice-list" class="ops-list"></div>
+      </section>
+      <section id="feedback" class="panel credit-panel" hidden>
+        <div class="bar">
+          <h2>玩家意见反馈与举报</h2>
+          <div class="ops-inline">
+            <select id="feedback-filter" aria-label="反馈状态筛选">
+              <option value="">全部状态</option>
+              <option value="pending">待处理</option>
+              <option value="replied">已回复</option>
+            </select>
+            <button type="button" id="feedback-refresh">刷新</button>
+          </div>
+        </div>
+        <p id="feedback-status" role="status"></p>
+        <div id="feedback-list" class="ops-list"></div>
+      </section>
+    </main></div>
+  </div>
+  <dialog id="detail" aria-labelledby="room-title">
+    <button id="close" aria-label="关闭房间详情">×</button><div id="body"></div>
+    <section id="hand-monitor"><div class="bar"><h3>本手监控</h3><span id="monitor-status" role="status"></span></div><div id="hand-feed"></div></section>
+  </dialog>
+  <script type="module" src="/ops/app.js"></script>
+</body></html>

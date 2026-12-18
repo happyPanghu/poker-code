@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.swc/
+.taro/
+.temp/
+project.private.config.json
+*.log
+
+local-portraits/

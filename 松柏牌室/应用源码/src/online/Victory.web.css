@@ -1,0 +1,62 @@
+.pot-victory, .pot-flight, .victory-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pot-victory { z-index: 3; }
+.pot-flight {
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.victory-rim {
+  inset: -2px;
+  border: 2px solid #ffda64;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffb400ad, inset 0 0 4px #ffce46;
+}
+.victory-wings {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  margin-left: -35px;
+  width: 70px;
+  height: 21px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  filter: drop-shadow(0 2px 1px #32160088);
+}
+.victory-wings svg:nth-child(2) { transform: scaleX(-1); }
+.victory-wings span {
+  position: absolute;
+  left: 18px;
+  width: 34px;
+  text-align: center;
+  color: #562600;
+  border-radius: 5px 5px 9px 9px;
+  background: linear-gradient(#fffbd0, #ffda61 45%, #ffb32b 80%, #f3980b);
+  box-shadow: inset 0 0 0 1px #fff0a6, 0 1px 0 #aa5407;
+  font: 900 11px/15px system-ui, sans-serif;
+  text-shadow: 0 1px #ffeda0;
+}
+.pot-victory.entering .victory-wings {
+  animation: pot-wing-rise 390ms ease-out both, pot-hover 1.6s 390ms ease-in-out infinite;
+}
+.pot-victory.entering .victory-rim { animation: pot-arrive 380ms 760ms ease-out; }
+@keyframes pot-wing-rise {
+  0% { opacity: 0; transform: translateY(6px) scale(.45); }
+  58% { opacity: 1; transform: translateY(-3px) scale(1.1); }
+  100% { transform: none; }
+}
+@keyframes pot-hover {
+  50% { transform: translateY(-2px); }
+}
+@keyframes pot-arrive {
+  40% { box-shadow: 0 0 15px #ffbf19, inset 0 0 6px #ffe690; }
+}
+.pot-paid { animation: pot-empty 180ms 420ms ease-out forwards; }
+@keyframes pot-empty {
+  from { width: 20px; margin-right: 0; }
+  to { width: 0; margin-right: -8px; opacity: 0; }
+}

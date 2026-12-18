@@ -1,0 +1,18 @@
+[Unit]
+Description=Poker AI trainer
+After=network-online.target
+
+[Service]
+User=trainer
+WorkingDirectory=/opt/trainer/server/trainer
+ExecStart=/usr/bin/node --experimental-strip-types src/index.mjs
+Environment=TRAINER_WECHAT_SECRET_FILE=/etc/trainer/wechat.secret
+Environment=TRAINER_MYSQL_CONFIG=/etc/trainer/mysql.json
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

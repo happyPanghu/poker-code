@@ -1,0 +1,39 @@
+#poker-table {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--app-width, 100%);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#poker-felt {
+  touch-action: none;
+}
+
+#poker-table,
+#poker-table * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#poker-table img,
+#poker-table a {
+  -webkit-user-drag: none;
+}
+
+#poker-table :is(input, textarea, [contenteditable]:not([contenteditable="false"])),
+#poker-table [contenteditable]:not([contenteditable="false"]) * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.raise-slider-touch {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+}

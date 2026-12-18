@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>构建与发布 · ai好友桌</title>
+<link rel="stylesheet" href="/assets/official/home.css"><style>main.wrap{max-width:800px;padding-block:45px}section{padding-block:24px;border-bottom:1px solid #33403d}button,input,a{margin:5px}button{border:0;border-radius:6px;background:#abe4cd;color:#12251f;padding:10px 15px;font-weight:650}output,small{display:block;overflow-wrap:anywhere;color:#abbfb8}button:disabled{opacity:.45}</style>
+<main class="wrap"><a href="/">← 官网</a><h1>构建与发布</h1><section><h2>项目源码</h2><p>下载源码后可修改 src、assets 和 public，再上传 ZIP 构建。原生依赖或构建脚本变更时，需先同步签名 Mac。</p><input id="file" type="file" accept=".zip"><button id="upload">上传源码</button><a href="/release/source">下载当前源码</a><small id="source"></small></section>
+<section><h2>构建任务</h2><button data-p="ios">构建 iOS</button><button data-p="android">构建安卓</button><button data-p="both">构建两个平台</button><output id="job"></output><output id="message" aria-live="polite"></output></section>
+<section><h2>已发布版本</h2><a href="/downloads/friends.ipa">iOS 测试包</a><small id="ios"></small><a href="/android">安卓 APK</a><small id="android"></small></section></main>
+<script>
+const el=id=>document.getElementById(id);
+async function state(){const r=await fetch('/release/state',{cache:'no-store'});if(!r.ok)throw Error('读取发布状态失败');const s=await r.json();el('source').textContent=s.source?'SHA-256 '+s.source.sha256:'尚无源码';el('job').textContent=s.job?'任务 '+s.job.platform+' · 等待构建机或正在构建':s.last?.message||'空闲';for(const k of ['ios','android'])el(k).textContent=s[k]?s[k].at+' · SHA-256 '+s[k].sha256:'尚无成功构建';for(const b of document.querySelectorAll('[data-p]'))b.disabled=!!s.job||!s.source;}
+async function send(path,opts){try{el('message').textContent='提交中…';const r=await fetch(path,opts);const d=await r.json();if(!r.ok)throw Error(d.error);el('message').textContent='已提交';await state()}catch(e){el('message').textContent=e.message}}
+el('upload').onclick=()=>{const file=el('file').files[0];if(!file)return;send('/release/source',{method:'PUT',headers:{'x-release-action':'1'},body:file})};
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>send('/release/build',{method:'POST',headers:{'x-release-action':'1','x-release-platform':b.dataset.p}});
+function refresh(){state().catch(e=>el('message').textContent=e.message)} refresh();setInterval(refresh,5000);
+</script></html>

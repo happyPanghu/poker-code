@@ -1,0 +1,344 @@
+.shortcut.blue.create {
+  background: radial-gradient(ellipse at right top, #3c7af1 0%, transparent 64%),
+    linear-gradient(120deg, #1546b9, #2358ce);
+  box-shadow: 0 8px 24px #123d9a22;
+  border: 0;
+  padding: 17px 16px;
+}
+.quick-start,
+.tier-set,
+.tier-filter,
+.ranking-icon,
+.podium,
+.live-faces {
+  display: flex;
+  align-items: center;
+}
+.quick-start {
+  gap: 5px;
+  font-size: 12px;
+  background: #ffffff22;
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+.quick-start .icon {
+  width: 10px;
+  height: 10px;
+}
+.tier-set {
+  gap: 8px;
+  margin: 14px 0;
+}
+.tier {
+  flex: 1;
+  border-radius: 13px;
+  padding: 10px 0;
+  text-align: center;
+  background: #ffffff16;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #ffffff38;
+}
+.tier-current {
+  background: white;
+  color: #1f56d0;
+  box-shadow: 0 4px 11px #11284924;
+}
+.tier-locked {
+  color: #dbe9ff;
+}
+.tier-number {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.lock-mark {
+  display: inline-block;
+  position: relative;
+  width: 8px;
+  height: 7px;
+  border-radius: 2px;
+  background: #cedfff;
+  margin-left: 3px;
+}
+.lock-mark:before {
+  position: absolute;
+  content: '';
+  left: 1px;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border: 1px solid #cedfff;
+  border-radius: 5px 5px 0 0;
+}
+.tier-caption {
+  font-size: 11.5px;
+  color: #e7f0ff;
+}
+.meter {
+  margin-top: 8px;
+  height: 4px;
+  background: #ffffff2b;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.meter view {
+  height: 100%;
+  background: #fdd071;
+}
+.tier-filter {
+  gap: 7px;
+  margin-bottom: 11px;
+  font-size: 12px;
+}
+.tier-filter view {
+  border-radius: 18px;
+  color: #536681;
+  background: #ffffffaa;
+  padding: 7px 14px;
+}
+.tier-filter .picked-tier,
+.watch-action {
+  background: #e0eaff;
+  color: #1a50c5;
+  font-weight: 700;
+}
+.tier-filter .picked-tier {
+  background: #1f56d0;
+  color: white;
+}
+.watch-action {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 12px;
+  flex: none;
+}
+.public-room .avatar {
+  flex: none;
+}
+.public-room {
+  padding: 13px 12px;
+}
+.tiny-level {
+  margin-left: 3px;
+  font-size: 11px;
+  color: #46638f;
+  font-weight: 500;
+}
+.room-title,
+.short-name,
+.table-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quiet,
+.footnote {
+  text-align: center;
+  color: #637187;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 22px 10px;
+}
+.tiny-link,
+.pages {
+  font-size: 13px;
+  color: #1c56ca;
+  font-weight: 600;
+  padding: 6px 1px;
+}
+.pages {
+  padding: 14px;
+}
+.ranking-icon {
+  gap: 2px;
+  width: 23px;
+  height: 23px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+}
+.ranking-icon view {
+  height: 12px;
+  background: currentColor;
+  width: 5px;
+  border-radius: 2px 2px 1px 1px;
+}
+.ranking-icon view:nth-child(2) {
+  height: 18px;
+}
+.ranking-icon view:last-child {
+  height: 8px;
+}
+.rank-content {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom));
+}
+.weekly-head {
+  font-size: 21px;
+  font-weight: 800;
+}
+.podium {
+  padding: 24px 0 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  color: #243857;
+}
+.podium-place {
+  text-align: center;
+  width: 32%;
+  padding: 0 5px 14px;
+  border-radius: 18px 18px 4px 4px;
+  background: linear-gradient(#e0ebf9, white);
+  font-size: 14px;
+  font-weight: 700;
+}
+.podium-place.place-0 {
+  background: linear-gradient(#ffeab6, white);
+  padding-bottom: 32px;
+  color: #644200;
+}
+.podium-place.place-2 {
+  background: linear-gradient(#ffe4d1, white);
+  padding-bottom: 9px;
+}
+.medal {
+  width: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+  margin: -10px auto 8px;
+  font-size: 18px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #b5cce0, #738cae);
+  color: white;
+  box-shadow: 0 0 0 2px #ffffffbd;
+}
+.place-0 .medal {
+  background: linear-gradient(130deg, #ffe597, #d79516);
+  color: #673900;
+}
+.place-2 .medal {
+  background: linear-gradient(130deg, #ffd0a0, #ad673c);
+}
+.podium-sub {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.74;
+  margin: 4px 0;
+}
+.podium-points {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.weekly-dock {
+  background: #f6f9fffa;
+  position: fixed;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  padding: 6px 16px 12px;
+  box-shadow: 0 -3px 14px #162d590d;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 4;
+}
+.weekly-dock .primary {
+  margin-top: 6px;
+}
+.board-row {
+  display: grid;
+  grid-template-columns: 13% 39% 22% 26%;
+  align-items: center;
+  min-height: 43px;
+  font-size: 13px;
+  padding: 0 14px;
+  border-bottom: 1px solid #1420330e;
+}
+.board-row text:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+.board-row.own {
+  background: #e1edff;
+  color: #1f56d0;
+}
+.standings,
+.rule-text {
+  margin-top: 14px;
+}
+.rule-text {
+  padding: 12px 15px;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.enroll {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.public-input {
+  height: 44px;
+  padding: 0 12px;
+  line-height: 44px;
+}
+.live-faces {
+  padding: 6px 8px 6px 13px;
+  background: #071630aa;
+  border-radius: 26px;
+  flex: none;
+}
+.live-faces .avatar {
+  height: 24px;
+  width: 24px;
+  margin-left: -7px;
+  border: 1.5px solid #fff;
+}
+.live-faces text {
+  font-size: 11px;
+  color: white;
+  margin-left: 6px;
+}
+.live-burst {
+  position: absolute;
+  bottom: 21%;
+  width: 100%;
+  pointer-events: none;
+  font-size: 13px;
+  color: #fff3b7;
+  text-shadow: 0 1px 3px #031532;
+}
+.shade.audience-shade {
+  align-items: flex-end;
+}
+.audience-sheet {
+  color: #172745;
+  background: #f4f7fd;
+  width: 100%;
+  padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  font-size: 14px;
+}
+.audience-scroll {
+  max-height: 44vh;
+  margin: 10px 0;
+}
+@media (max-width: 360px) {
+  .live-faces .avatar:nth-child(3) {
+    display: none;
+  }
+  .public-room {
+    gap: 7px;
+  }
+  .watch-action {
+    padding: 7px 10px;
+  }
+  .board-row {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .tier-filter view {
+    padding: 7px 12px;
+  }
+}

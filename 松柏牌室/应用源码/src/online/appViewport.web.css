@@ -1,0 +1,66 @@
+html, body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  background-color: #eef2f9;
+  background-image:
+    radial-gradient(640px 460px at 88% 4%, rgba(31, 86, 208, 0.16), transparent 64%),
+    radial-gradient(540px 420px at 8% 36%, rgba(96, 165, 250, 0.14), transparent 62%),
+    radial-gradient(560px 420px at 82% 88%, rgba(245, 207, 116, 0.16), transparent 62%),
+    linear-gradient(165deg, #f3f6fc 0%, #eaf0fa 52%, #f2f4fa 100%);
+}
+
+html body #root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--app-width, 100%);
+  height: var(--app-height, 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#main-tab-bar {
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(14px, env(safe-area-inset-right, 0px)) !important;
+}
+
+/* 牌桌与大厅共用锁定的 --app-height，不再切回 100vh/100dvh，彻底解决 iPhone 16 Pro 底部裁切 */
+html.at-poker-table,
+html.at-poker-table body {
+  background-color: #0f1d36;
+  background-image: none;
+}
+
+html.at-poker-table #poker-table {
+  width: 100%;
+  height: 100%;
+  background-color: #0f1d36;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+
+html.at-poker-table #poker-panel-overlay {
+  bottom: var(--kb-inset, 0px) !important;
+}
+
+html.at-poker-table #poker-drawer {
+  max-height: 100%;
+}
+
+html.app-keyboard-open body #root:not(:has(#poker-table)) {
+  height: var(--app-visible-height);
+}
+
+html #poker-recharge {
+  max-height: calc(var(--app-height, 100%) - var(--kb-inset, 0px));
+  overflow-y: auto;
+}

@@ -1,0 +1,14 @@
+{
+  "appid": "wx28e6cff609d5b944",
+  "projectname": "poker-trainer-mini",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist/",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "minified": true,
+    "postcss": false,
+    "enhance": true,
+    "minifyWXML": true
+  }
+}

@@ -1,0 +1,76 @@
+CREATE TABLE IF NOT EXISTS players (
+  player_id VARCHAR(32) PRIMARY KEY,
+  created_seq BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
+  nickname VARCHAR(80) NOT NULL,
+  wallet_balance BIGINT NOT NULL,
+  is_member BOOLEAN NOT NULL,
+  private_data LONGBLOB NOT NULL,
+  INDEX (nickname)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rooms (
+  room_id VARCHAR(32) PRIMARY KEY,
+  created_seq BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
+  invite_code VARCHAR(16) NOT NULL UNIQUE,
+  title VARCHAR(80) NOT NULL,
+  status VARCHAR(24) NOT NULL,
+  hand_no INT UNSIGNED NOT NULL,
+  version BIGINT UNSIGNED NOT NULL,
+  private_data LONGBLOB NOT NULL,
+  INDEX (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS wallet_entries (
+  player_id VARCHAR(32) NOT NULL,
+  entry_no INT UNSIGNED NOT NULL,
+  kind VARCHAR(48) NOT NULL,
+  ref_id VARCHAR(96) NOT NULL,
+  amount BIGINT NOT NULL,
+  balance_after BIGINT NOT NULL,
+  at_ms BIGINT NOT NULL,
+  PRIMARY KEY (player_id, entry_no),
+  INDEX (ref_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS hand_records (
+  seq BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  audience ENUM('room','player') NOT NULL,
+  owner_id VARCHAR(32) NOT NULL,
+  hand_id VARCHAR(80) NOT NULL,
+  private_data LONGBLOB NOT NULL,
+  UNIQUE (audience, owner_id, hand_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS login_sessions (
+  token_hash CHAR(64) PRIMARY KEY,
+  player_id VARCHAR(32) NOT NULL,
+  expires_ms BIGINT NOT NULL,
+  INDEX (player_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS command_receipts (
+  receipt_id VARCHAR(96) PRIMARY KEY,
+  at_ms BIGINT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS player_reports (
+  report_id VARCHAR(32) PRIMARY KEY,
+  seq_no BIGINT UNSIGNED NOT NULL UNIQUE,
+  player_id VARCHAR(32) NOT NULL,
+  at_ms BIGINT NOT NULL,
+  private_data LONGBLOB NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ops_hand_scores (
+  hand_id VARCHAR(80) NOT NULL, day_key CHAR(10) NOT NULL,
+  player_key CHAR(12) NOT NULL, bot BOOLEAN NOT NULL, net BIGINT NOT NULL, won BOOLEAN NOT NULL,
+  PRIMARY KEY(hand_id,player_key), INDEX(day_key,bot)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ops_player_events (
+  seq BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, player_id VARCHAR(32) NOT NULL,
+  category VARCHAR(16) NOT NULL, at_ms BIGINT NOT NULL, details TEXT NOT NULL,
+  INDEX(player_id,at_ms,seq), INDEX(player_id,category,at_ms,seq)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ops_migrations (name VARCHAR(64) PRIMARY KEY) ENGINE=InnoDB;
